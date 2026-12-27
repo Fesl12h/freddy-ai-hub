@@ -14,7 +14,7 @@ Voraussetzung: Der Code liegt in einem **öffentlichen** GitHub-Repository. Es e
 1. Bei Cloudflare anmelden (kostenloser Tarif) und GitHub verbinden.
 2. Cloudflare kopiert den Code in ein eigenes neues Repository. Wähle dafür „private“ und einen anderen Namen, etwa `freddy-hub-live`.
 3. Datenbank: Vorschlag übernehmen.
-4. `APP_PASSWORD`: eigenes Passwort, mindestens 12 Zeichen. Schlüssel einfügen; für fehlende `leer` eintragen.
+4. `APP_PASSWORD`: eigenes Passwort, mindestens 12 Zeichen. `GEMINI_API_KEY`: dein Gemini-Schlüssel. OpenRouter und Groq kannst du später als Secrets `OPENROUTER_API_KEY` und `GROQ_API_KEY` ergänzen.
 5. Bereitstellen und warten. Danach öffnest du die Adresse mit `workers.dev`.
 
 Das öffentliche Ausgangs-Repository kannst du anschließend auf privat stellen.
@@ -28,7 +28,7 @@ Das öffentliche Ausgangs-Repository kannst du anschließend auf privat stellen.
 1. Zwei Repositories anlegen, jeweils mit README: `freddy-projekte` (privat) und `freddy-live` (öffentlich).
 2. In `freddy-live`: Settings > Pages > Deploy from a branch > `main`.
 3. https://github.com/settings/personal-access-tokens/new: Zugriff nur auf diese zwei Repositories, Recht „Contents: Read and write“.
-4. Cloudflare: Workers & Pages > dein Hub > Settings > Variables and Secrets: `GITHUB_TOKEN` als Secret ändern.
+4. Cloudflare: Workers & Pages > dein Hub > Settings > Variables and Secrets: `GITHUB_TOKEN` als Secret anlegen.
 5. Im Hub: Einstellungen > GitHub: beide Namen eintragen, prüfen, freigeben.
 
 ## Wenn etwas hakt

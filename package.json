@@ -43,16 +43,7 @@
         "description": "Dein Login-Passwort. **Mindestens 12 Zeichen**, frei gewählt."
       },
       "GEMINI_API_KEY": {
-        "description": "Kostenlos bei [Google AI Studio](https://aistudio.google.com/apikey). Noch keiner? `leer` eintragen."
-      },
-      "GROQ_API_KEY": {
-        "description": "Kostenlos in der [Groq Console](https://console.groq.com/keys). Noch keiner? `leer` eintragen."
-      },
-      "OPENROUTER_API_KEY": {
-        "description": "Kostenlos bei [OpenRouter](https://openrouter.ai/settings/keys). Noch keiner? `leer` eintragen."
-      },
-      "GITHUB_TOKEN": {
-        "description": "Optional, für Speicherung und Veröffentlichung. Noch keiner? `leer` eintragen."
+        "description": "Dein kostenloser Schlüssel aus [Google AI Studio](https://aistudio.google.com/apikey)."
       }
     }
   }
