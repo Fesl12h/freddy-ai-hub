@@ -52,5 +52,5 @@ describe('Sicherheitsprüfung', () => {
     const r = verifyFindings('x', [{ title: 'echt', severity: 'blocker', file: 'js/x.js', quote: 'export function x()' }, { title: 'erfunden', severity: 'blocker', file: 'js/x.js', quote: 'deleteEverything()' }], good);
     expect(r.map((t) => t.severity)).toEqual(['blocker', 'normal']);
   });
-  it('bereinigt Protokolle', () => { const s = redact('Authorization: Bearer abcdef123456 key=AIza' + 'b'.repeat(35) + ' gsk_' + 'c'.repeat(40)); expect(s).not.toMatch(/abcdef123456|AIzab|gsk_c/); expect(findSecrets('ghp_' + 'a'.repeat(36))).toEqual(['GitHub-Token']); });
+  it('bereinigt Protokolle', () => { const s = redact('Authorization: Bearer abcdef123456 key=AIza' + 'b'.repeat(35) + ' gsk_' + 'c'.repeat(40)); expect(s).not.toMatch(/abcdef123456|AIzab|gsk_c/); expect(findSecrets('x="AQ.' + 'd'.repeat(50) + '"')).toEqual(['Google-Auth-Schlüssel']); expect(findSecrets('ghp_' + 'a'.repeat(36))).toEqual(['GitHub-Token']); });
 });

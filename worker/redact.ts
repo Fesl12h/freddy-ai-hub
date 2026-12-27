@@ -1,6 +1,7 @@
 /** Muster echter Zugangsdaten. Genutzt für Protokoll-Bereinigung und als Sperre vor jedem Commit. */
 export const SECRET_PATTERNS: [string, RegExp][] = [
   ['Google-API-Schlüssel', /AIza[0-9A-Za-z_-]{30,}/g],
+  ['Google-Auth-Schlüssel', /\bAQ\.[0-9A-Za-z_-]{30,}/g],
   ['Groq-Schlüssel', /gsk_[0-9A-Za-z]{30,}/g],
   ['OpenRouter-Schlüssel', /sk-or-[0-9A-Za-z-]{20,}/g],
   ['OpenAI-/Anthropic-Schlüssel', /sk-(?:ant-|proj-)?[0-9A-Za-z_-]{32,}/g],
