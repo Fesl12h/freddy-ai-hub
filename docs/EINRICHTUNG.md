@@ -7,9 +7,9 @@ Einer reicht zum Start, zwei sind besser.
 - **Groq:** https://console.groq.com/keys. Gratis-Plan.
 
 ## 2. Cloudflare einrichten
-Voraussetzung: Der Code liegt in einem **öffentlichen** GitHub-Repository. Es enthält keine Schlüssel. Öffne in Safari, mit deinem GitHub-Namen:
+Voraussetzung: Der Code liegt in einem **öffentlichen** GitHub-Repository. Es enthält keine Schlüssel. Öffne in Safari:
 
-`https://deploy.workers.cloudflare.com/?url=https://github.com/DEIN-NAME/freddy-ai-hub`
+`https://deploy.workers.cloudflare.com/?url=https://github.com/Fesl12h/freddy-ai-hub`
 
 1. Bei Cloudflare anmelden (kostenloser Tarif) und GitHub verbinden.
 2. Cloudflare kopiert den Code in ein eigenes neues Repository. Wähle dafür „private“ und einen anderen Namen, etwa `freddy-hub-live`.
