@@ -1,0 +1,36 @@
+// Testlauf in einem echten Browser: Fehler mitschneiden, Darstellung messen, sichtbare Knöpfe antippen.
+(() => {
+  const errors = [], seen = new Set();
+  const add = (t) => { t = String(t).slice(0, 300); if (!seen.has(t) && errors.length < 20) { seen.add(t); errors.push(t); } };
+  addEventListener('error', (e) => { const t = e.target; if (t && t !== window && (t.src || t.href)) add('Datei nicht geladen: ' + (t.src || t.href)); else add((e.message || 'Fehler') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); }, true);
+  addEventListener('unhandledrejection', (e) => add('Unbehandelt: ' + (e.reason && e.reason.message || e.reason)));
+  const ce = console.error; console.error = (...a) => { add('console.error: ' + a.map((x) => x && x.message || String(x)).join(' ')); ce.apply(console, a); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const visible = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !el.disabled && r.bottom > 0 && r.top < innerHeight; };
+  const buttons = () => [...document.querySelectorAll('button,[role=button],input[type=button],input[type=submit]')].filter(visible);
+  const label = (el) => (el.getAttribute('aria-label') || el.textContent || el.value || el.id || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
+  const fps = () => new Promise((r) => { let n = 0; const t0 = performance.now(); const f = (t) => { n++; t - t0 < 1000 ? requestAnimationFrame(f) : r(Math.round(n * 1000 / (t - t0))); }; requestAnimationFrame(f); setTimeout(() => r(null), 2500); });
+  async function run() {
+    await wait(1800);
+    const loadErrors = errors.length;
+    const canvas = [...document.querySelectorAll('canvas,svg,img')].some(visible);
+    const text = (document.body.innerText || '').trim().length;
+    const overflow = document.documentElement.scrollWidth - innerWidth;
+    const small = buttons().filter((b) => { const r = b.getBoundingClientRect(); return r.width < 40 || r.height < 40; }).map(label).slice(0, 8);
+    const rate = await fps();
+    const tapped = [], breaking = [], done = new Set();
+    for (let i = 0; i < 10; i++) {
+      const b = buttons().find((x) => !done.has(label(x)));
+      if (!b) break;
+      const l = label(b), before = errors.length; done.add(l); tapped.push(l);
+      const o = { bubbles: true, cancelable: true, pointerType: 'touch', isPrimary: true, clientX: b.getBoundingClientRect().left + 5, clientY: b.getBoundingClientRect().top + 5 };
+      try { b.dispatchEvent(new PointerEvent('pointerdown', o)); b.dispatchEvent(new PointerEvent('pointerup', o)); b.click(); } catch (e) { add(e.message); }
+      await wait(250);
+      if (errors.length > before) breaking.push(l);
+    }
+    const report = { v: 1, width: innerWidth, height: innerHeight, errors, loadErrors, empty: !canvas && text < 2, overflow, small, fps: rate, tapped, breaking };
+    const pre = document.createElement('pre'); pre.id = 'freddy-report'; pre.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;margin:0;pointer-events:none'; pre.textContent = JSON.stringify(report); document.body.append(pre);
+    if (parent !== window) parent.postMessage({ freddyReport: report }, '*');
+  }
+  document.readyState === 'complete' ? run() : addEventListener('load', run);
+})();

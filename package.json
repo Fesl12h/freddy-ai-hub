@@ -1,0 +1,59 @@
+{
+  "name": "freddy-ai-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "acorn": "^8.19.2",
+    "hono": "^5.0.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "miniflare": "^5.20261217.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "description": "Persönliche KI-Entwicklungszentrale mit sechs Agenten",
+  "cloudflare": {
+    "bindings": {
+      "APP_PASSWORD": {
+        "description": "Dein Login-Passwort. **Mindestens 12 Zeichen**, frei gewählt."
+      },
+      "GEMINI_API_KEY": {
+        "description": "Kostenlos bei [Google AI Studio](https://aistudio.google.com/apikey). Noch keiner? `leer` eintragen."
+      },
+      "GROQ_API_KEY": {
+        "description": "Kostenlos in der [Groq Console](https://console.groq.com/keys). Noch keiner? `leer` eintragen."
+      },
+      "OPENROUTER_API_KEY": {
+        "description": "Kostenlos bei [OpenRouter](https://openrouter.ai/settings/keys). Noch keiner? `leer` eintragen."
+      },
+      "GITHUB_TOKEN": {
+        "description": "Optional, für Speicherung und Veröffentlichung. Noch keiner? `leer` eintragen."
+      }
+    }
+  }
+}

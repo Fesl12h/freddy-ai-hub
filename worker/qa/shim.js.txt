@@ -1,0 +1,10 @@
+// Die Vorschau läuft in einer abgeschotteten Umgebung ohne echten Speicher. Dieser Ersatz hält Daten nur bis zum Neuladen.
+(() => {
+  const make = () => {
+    const m = new Map();
+    return { getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: (k) => { m.delete(String(k)); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } };
+  };
+  for (const n of ['localStorage', 'sessionStorage']) { try { window[n].getItem('x'); } catch { try { Object.defineProperty(window, n, { value: make(), configurable: true }); } catch {} } }
+  // Auch der Zugriff auf den Service Worker wirft hier. Apps sollen davon nicht abstürzen.
+  try { Object.defineProperty(Navigator.prototype, 'serviceWorker', { configurable: true, get: () => ({ register: () => Promise.resolve({}), ready: new Promise(() => {}), controller: null, addEventListener() {}, getRegistrations: () => Promise.resolve([]) }) }); } catch {}
+})();
